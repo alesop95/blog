@@ -31,7 +31,7 @@ export function Newsletter() {
           required
           placeholder={t('placeholder')}
           aria-label={t('placeholder')}
-          className="flex-1 rounded-md border border-ink/20 bg-paper px-3 py-2 text-ink outline-none placeholder:text-ink/50 focus-visible:border-accent"
+          className="flex-1 rounded-md border border-ink/20 bg-paper px-3 py-2 text-ink outline-none placeholder:text-muted focus-visible:border-accent"
         />
         <input type="hidden" name="embed" value="1" />
         <button

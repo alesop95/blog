@@ -12,9 +12,8 @@
 
 @theme {
   /* Typography ------------------------------------------------------------- */
-  --font-display: var(--font-fraunces, "Fraunces"), ui-serif, Georgia, serif;
-  --font-sans: var(--font-inter-tight, "Inter Tight"), ui-sans-serif, system-ui,
-    -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-roboto-slab, "Roboto Slab"), Rockwell, Georgia, serif;
+  --font-sans: var(--font-lato, "Lato"), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains, "JetBrains Mono"), ui-monospace,
     SFMono-Regular, Menlo, monospace;
 
@@ -24,6 +23,11 @@
   --color-paper: oklch(0.985 0.006 255);  /* cool near-white background     */
   --color-ink: oklch(0.24 0.059 255);     /* NavyBlue #091F3A               */
   --color-accent: oklch(0.41 0.092 261.5); /* SoftBlue #2E4A7D, CV accent   */
+  /* Secondary text, from main.tex: MediumBlue #3D5A8C. Used instead of a     */
+  /* translucent ink, which fell under WCAG AA contrast on the paper colour. */
+  --color-muted: #3d5a8c;
+  /* Hairline rules and borders, from main.tex: LightSkyBlue #8AA7CC.        */
+  --color-rule: #8aa7cc;
 
   /* Radii & shadows -------------------------------------------------------- */
   --radius-sm: 4px;
@@ -38,6 +42,8 @@
   --color-paper: oklch(0.17 0.035 255);   /* dark navy background           */
   --color-ink: oklch(0.94 0.010 255);     /* cool near-white text           */
   --color-accent: oklch(0.72 0.063 254.7); /* LightSkyBlue #8AA7CC          */
+  --color-muted: oklch(0.8 0.035 255);
+  --color-rule: oklch(0.45 0.05 255);
 }
 
 /* -------------------------------------------------------------------------- */

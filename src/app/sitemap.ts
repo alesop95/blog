@@ -1,7 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { siteConfig } from '@/config/site'
+import { topics } from '@/config/topics'
 import {
   archivePath,
+  contentLocales,
   nowPath,
   postPath,
   reviewsPath,
@@ -44,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Posts (per locale, paired with their gemella via articleId)
   const postsByLocale = await Promise.all(
-    routing.locales.map(async (locale) => ({
+    contentLocales.map(async (locale) => ({
       locale,
       posts: await getAllPosts(locale),
     })),
@@ -108,9 +110,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Reviews index per locale, paired across locales (en /reviews ↔ it /recensioni).
   const reviewsLanguages = Object.fromEntries(
-    routing.locales.map((l) => [l, `${siteConfig.url}${reviewsPath(l)}`]),
+    contentLocales.map((l) => [l, `${siteConfig.url}${reviewsPath(l)}`]),
   )
-  for (const locale of routing.locales) {
+  for (const locale of contentLocales) {
     entries.push({
       url: `${siteConfig.url}${reviewsPath(locale)}`,
       lastModified: new Date(),
@@ -122,9 +124,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Series index per locale, paired across locales (en /series ↔ it /serie).
   const seriesLanguages = Object.fromEntries(
-    routing.locales.map((l) => [l, `${siteConfig.url}${seriesIndexPath(l)}`]),
+    contentLocales.map((l) => [l, `${siteConfig.url}${seriesIndexPath(l)}`]),
   )
-  for (const locale of routing.locales) {
+  for (const locale of contentLocales) {
     entries.push({
       url: `${siteConfig.url}${seriesIndexPath(locale)}`,
       lastModified: new Date(),
@@ -134,10 +136,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Single-tag pages (tags differ per locale, so no cross-locale alternates).
-  for (const locale of routing.locales) {
+  // Topic pages (ADR-018), paired across all three locales: these are the
+  // pages the CV links to, and Spanish has them too (ADR-022).
+  const seen = new Set<string>()
+  for (const topic of topics) {
+    const languages = Object.fromEntries(
+      routing.locales.map((l) => [l, `${siteConfig.url}${tagPath(l, topic.tags[l])}`]),
+    )
+    for (const locale of routing.locales) {
+      const url = `${siteConfig.url}${tagPath(locale, topic.tags[locale])}`
+      seen.add(url)
+      entries.push({
+        url,
+        lastModified: new Date(),
+        changeFrequency: 'weekly',
+        priority: 0.5,
+        alternates: { languages },
+      })
+    }
+  }
+
+  // Other single-tag pages (organic tags differ per locale: no alternates).
+  for (const locale of contentLocales) {
     const tags = await getAllTags(locale)
     for (const { tag } of tags) {
+      if (seen.has(`${siteConfig.url}${tagPath(locale, tag)}`)) continue
       entries.push({
         url: `${siteConfig.url}${tagPath(locale, tag)}`,
         lastModified: new Date(),
@@ -150,9 +173,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static localized pages, paired across locales (uses, now).
   for (const pathFor of [usesPath, nowPath]) {
     const languages = Object.fromEntries(
-      routing.locales.map((l) => [l, `${siteConfig.url}${pathFor(l)}`]),
+      contentLocales.map((l) => [l, `${siteConfig.url}${pathFor(l)}`]),
     )
-    for (const locale of routing.locales) {
+    for (const locale of contentLocales) {
       entries.push({
         url: `${siteConfig.url}${pathFor(locale)}`,
         lastModified: new Date(),
@@ -164,11 +187,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Year-in-review pages, paired across locales (en /year/Y ↔ it /anno/Y).
-  for (const locale of routing.locales) {
+  for (const locale of contentLocales) {
     const years = await getPostsByYear(locale)
     for (const { year } of years) {
       const yearLanguages = Object.fromEntries(
-        routing.locales.map((l) => [l, `${siteConfig.url}${yearPath(l, year)}`]),
+        contentLocales.map((l) => [l, `${siteConfig.url}${yearPath(l, year)}`]),
       )
       entries.push({
         url: `${siteConfig.url}${yearPath(locale, year)}`,

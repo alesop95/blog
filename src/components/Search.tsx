@@ -4,6 +4,7 @@ import { Search as SearchIcon, X } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { siteConfig } from '@/config/site'
+import { contentLocale, type Locale } from '@/i18n/routing'
 
 /* Minimal shape of the bits of the Pagefind runtime API we use. */
 interface PagefindApi {
@@ -102,10 +103,9 @@ export function Search() {
     const id = setTimeout(async () => {
       const pf = await loadPagefind()
       if (!pf || !active) return
-      const search = await pf.search(q, { filters: { lang: locale } })
-      const data = await Promise.all(
-        search.results.slice(0, 8).map((r) => r.data()),
-      )
+      // Spanish has no posts of its own and searches the English ones (ADR-022).
+      const search = await pf.search(q, { filters: { lang: contentLocale(locale as Locale) } })
+      const data = await Promise.all(search.results.slice(0, 8).map((r) => r.data()))
       if (!active) return
       setHits(
         data.map((d) => ({
@@ -151,7 +151,7 @@ export function Search() {
           />
           <div className="relative w-full max-w-xl overflow-hidden rounded-lg border border-ink/10 bg-paper shadow-2xl">
             <div className="flex items-center gap-2 border-b border-ink/10 px-4">
-              <SearchIcon className="h-4 w-4 shrink-0 text-ink/50" aria-hidden />
+              <SearchIcon className="h-4 w-4 shrink-0 text-muted" aria-hidden />
               <input
                 ref={inputRef}
                 type="search"
@@ -165,7 +165,7 @@ export function Search() {
                 type="button"
                 onClick={close}
                 aria-label={t('close')}
-                className="shrink-0 rounded p-1 text-ink/50 hover:text-ink"
+                className="shrink-0 rounded p-1 text-muted hover:text-ink"
               >
                 <X className="h-4 w-4" aria-hidden />
               </button>
@@ -188,7 +188,7 @@ export function Search() {
                           {hit.title}
                         </span>
                         <span
-                          className="mt-0.5 block text-[0.82rem] leading-snug text-ink/60 [&_mark]:bg-accent/20 [&_mark]:text-ink"
+                          className="mt-0.5 block text-[0.82rem] leading-snug text-muted [&_mark]:bg-accent/20 [&_mark]:text-ink"
                           // biome-ignore lint/security/noDangerouslySetInnerHtml: Pagefind-generated excerpt with <mark> highlights
                           dangerouslySetInnerHTML={{ __html: hit.excerpt }}
                         />

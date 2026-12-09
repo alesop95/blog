@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { NextIntlClientProvider, hasLocale } from 'next-intl'
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
-import { Fraunces, Inter_Tight, JetBrains_Mono } from 'next/font/google'
+import { JetBrains_Mono, Lato, Roboto_Slab } from 'next/font/google'
 import { notFound } from 'next/navigation'
+import { hasLocale, NextIntlClientProvider } from 'next-intl'
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { type ReactNode, ViewTransition } from 'react'
 import { SkipLink } from '@/components/SkipLink'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { siteConfig } from '@/config/site'
-import { routing } from '@/i18n/routing'
+import { contentLocale, isLocale, routing } from '@/i18n/routing'
 import './globals.css'
 
 /* -------------------------------------------------------------------------- */
@@ -15,17 +15,20 @@ import './globals.css'
 /*  These are loaded only for locale-prefixed pages (not the root splash).    */
 /* -------------------------------------------------------------------------- */
 
-const fraunces = Fraunces({
+// The CV's typefaces: Roboto Slab for headings, Lato for text, so the blog
+// and the CV read as the same author's (decision of 2026-12-09).
+const robotoSlab = Roboto_Slab({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-fraunces',
-  axes: ['opsz'],
+  variable: '--font-roboto-slab',
 })
 
-const interTight = Inter_Tight({
+const lato = Lato({
   subsets: ['latin'],
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
   display: 'swap',
-  variable: '--font-inter-tight',
+  variable: '--font-lato',
 })
 
 const jetbrains = JetBrains_Mono({
@@ -48,13 +51,10 @@ export function generateStaticParams() {
 
 type Params = Promise<{ locale: string }>
 
-export async function generateMetadata({
-  params,
-}: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'site' })
-  const localTitle =
-    locale === 'it' ? `${siteConfig.name} - scritti` : `${siteConfig.name} - writings`
+  const localTitle = `${siteConfig.name} - ${t('titleSuffix')}`
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -73,9 +73,7 @@ export async function generateMetadata({
       description: t('description'),
       // Absolute URL: Next does NOT apply basePath to metadata, and a bare
       // `/og/...` resolved against metadataBase would drop `/blog`. See ADR-004.
-      images: [
-        { url: `${siteConfig.url}${siteConfig.ogImage}`, width: 1200, height: 630 },
-      ],
+      images: [{ url: `${siteConfig.url}${siteConfig.ogImage}`, width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -85,10 +83,11 @@ export async function generateMetadata({
     // All alternates are absolute on purpose - see the openGraph note above.
     alternates: {
       canonical: `${siteConfig.url}/${locale}`,
-      languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `${siteConfig.url}/${l}`]),
-      ),
-      types: { 'application/rss+xml': `${siteConfig.url}/${locale}/feed.xml` },
+      languages: Object.fromEntries(routing.locales.map((l) => [l, `${siteConfig.url}/${l}`])),
+      // Spanish has no feed of its own (ADR-022): it points to the English one.
+      types: {
+        'application/rss+xml': `${siteConfig.url}/${isLocale(locale) ? contentLocale(locale) : locale}/feed.xml`,
+      },
     },
     robots: { index: true, follow: true },
   }
@@ -96,8 +95,8 @@ export async function generateMetadata({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbf9f5' },
-    { media: '(prefers-color-scheme: dark)', color: '#1d1c1a' },
+    { media: '(prefers-color-scheme: light)', color: '#f8fafd' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d1626' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -127,7 +126,7 @@ export default async function LocaleLayout({
   return (
     <div
       lang={locale}
-      className={`${fraunces.variable} ${interTight.variable} ${jetbrains.variable} min-h-dvh antialiased`}
+      className={`${robotoSlab.variable} ${lato.variable} ${jetbrains.variable} min-h-dvh antialiased`}
     >
       <NextIntlClientProvider messages={messages}>
         <ThemeProvider>

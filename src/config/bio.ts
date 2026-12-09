@@ -9,7 +9,7 @@
  * stay aligned. Adding a paragraph means adding it in both arrays.
  */
 
-import type { Locale } from '@/i18n/routing'
+import type { ContentLocale } from '@/i18n/routing'
 
 export interface BioParagraph {
   /** Stable key across locales - never rendered. */
@@ -18,7 +18,7 @@ export interface BioParagraph {
   text: string
 }
 
-export const bio: Record<Locale, BioParagraph[]> = {
+export const bio: Record<ContentLocale, BioParagraph[]> = {
   en: [
     {
       id: 'curiosity',

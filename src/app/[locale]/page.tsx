@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { ContentLanguageNotice } from '@/components/ContentLanguageNotice'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Logo } from '@/components/Logo'
@@ -8,7 +9,7 @@ import { PostsArchiveTree } from '@/components/PostsArchiveTree'
 import { SectionTitle } from '@/components/SectionTitle'
 import { bio } from '@/config/bio'
 import { siteConfig } from '@/config/site'
-import { isLocale } from '@/i18n/routing'
+import { contentLocale, isLocale, localeTargets } from '@/i18n/routing'
 import { getAllPosts } from '@/lib/posts'
 
 type Params = Promise<{ locale: string }>
@@ -23,7 +24,7 @@ export default async function HomePage({ params }: { params: Params }) {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
-      <Header />
+      <Header targets={localeTargets((l) => `/${l}`)} />
 
       <main id="main-content" className="flex-1 pb-24 pt-12 sm:pt-20">
         <section className="mb-16 flex flex-col-reverse items-center gap-7 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
@@ -50,17 +51,18 @@ export default async function HomePage({ params }: { params: Params }) {
               on arrival, the section heading doubles as the toggle. */}
           <details className="disclosure">
             <summary className="mb-6 flex items-center gap-3">
-              <ChevronRight
-                className="disclosure__chev h-4 w-4 shrink-0 text-ink/50"
-                aria-hidden
-              />
-              <h2 className="font-mono text-xs uppercase tracking-[0.24em] text-ink/60">
+              <ChevronRight className="disclosure__chev h-4 w-4 shrink-0 text-muted" aria-hidden />
+              <h2 className="font-display text-sm font-bold uppercase tracking-[0.04em] text-ink">
                 {t('home.sectionAbout')}
               </h2>
-              <span aria-hidden className="h-px flex-1 bg-ink/15" />
+              <span aria-hidden className="h-px flex-1 bg-rule" />
             </summary>
-            <div className="space-y-5 text-justify leading-relaxed text-ink/90 hyphens-auto">
-              {bio[locale].map((para) => (
+            {/* Spanish shows the English bio, marked as English (ADR-022). */}
+            <div
+              lang={contentLocale(locale)}
+              className="space-y-5 text-justify leading-relaxed text-ink/90 hyphens-auto"
+            >
+              {bio[contentLocale(locale)].map((para) => (
                 <p key={para.id}>{para.text}</p>
               ))}
             </div>
@@ -69,6 +71,7 @@ export default async function HomePage({ params }: { params: Params }) {
 
         <section>
           <SectionTitle>{t('home.sectionWritings')}</SectionTitle>
+          <ContentLanguageNotice locale={locale} />
           <PostsArchiveTree posts={posts} />
         </section>
 

@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { type Locale, otherLocale, reviewsPath } from '@/i18n/routing'
+import { contentLocales, type Locale, localeTargets, reviewsPath } from '@/i18n/routing'
 import { getReviews } from '@/lib/posts'
 import { Footer } from './Footer'
 import { Header } from './Header'
@@ -17,15 +17,13 @@ export async function ReviewsPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
-      <Header targetPath={reviewsPath(otherLocale(locale))} />
+      <Header targets={localeTargets(reviewsPath, contentLocales)} />
       <main id="main-content" className="flex-1 pb-24 pt-12 sm:pt-20">
-        <h1 className="font-display text-4xl font-semibold tracking-tight">
-          {t('reviews.title')}
-        </h1>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">{t('reviews.title')}</h1>
         <p className="mt-3 text-ink/70">{t('reviews.intro')}</p>
 
         {reviews.length === 0 ? (
-          <p className="mt-8 font-mono text-sm text-ink/60">{t('reviews.empty')}</p>
+          <p className="mt-8 font-mono text-sm text-muted">{t('reviews.empty')}</p>
         ) : (
           <div className="mt-8">
             <PostsList posts={reviews} />

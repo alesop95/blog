@@ -67,7 +67,7 @@ export async function ReviewHeader({
               href={review.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink/60 transition-colors hover:text-accent"
+              className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-accent"
             >
               {t('source')}
               <ExternalLink aria-hidden className="h-3.5 w-3.5" />

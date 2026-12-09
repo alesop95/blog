@@ -211,3 +211,12 @@ Lavori chiesti dal proprietario, in quest'ordine. Hosting: ADR-020 (migrare a Cl
 - [ ] Sicurezza: CSP e Referrer-Policy via `<meta>`, blindatura dei workflow, audit dipendenze, Dependabot (ADR-021).
 - [ ] Revisione senior del codice.
 - [ ] Design system scelto insieme al proprietario (non `Org-A-design`, che è il marchio aziendale).
+
+## Session #12 - 2026-12-09: spagnolo e design
+
+Lavoro aperto dalla sessione di my-cv su mandato del proprietario (voce 14 della roadmap di my-cv).
+
+- [x] Spagnolo come lingua dell'interfaccia, senza articoli propri (ADR-022): home, `/es/temas` con le sedici pagine dei temi, `/es/archivo`; selettore a tre voci; sitemap con gli alternati dei temi; `es.json` completo. Typecheck, lint (32 avvisi, come prima) e 15 test verdi, build completa; prove di accessibilità estese a quattro pagine spagnole.
+- [x] Design, primo giro: caratteri del CV (Roboto Slab per i titoli, Lato per il testo) al posto di Fraunces e Inter Tight; colori `muted` (#3D5A8C) e `rule` (#8AA7CC) presi da `main.tex` del CV al posto delle trasparenze di `ink`, che stavano sotto il contrasto AA; titoli di sezione come quelli del CV; intestazione, piè di pagina e selettore senza etichette monospazio maiuscole; splash e `themeColor` senza il fondo caldo. `lint-ui` del template: da 5 segnalazioni a 1 (U3, il marchio della home, voluto). Prove di accessibilità e smoke 27/27, prima 18/27.
+- [ ] Design, secondo giro con `impeccable`: l'agente non può installarla (il classificatore dei permessi la rifiuta), la installa il proprietario se la vuole. Restano da rivedere le date in monospazio maiuscolo degli elenchi e i distintivi «Review».
+- [ ] Biografia della home in spagnolo, se il proprietario la vuole: oggi la home spagnola mostra quella inglese.

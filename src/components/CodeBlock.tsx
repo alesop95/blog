@@ -50,7 +50,7 @@ export function CodeBlock(props: ComponentProps<'pre'>) {
           type="button"
           onClick={handleCopy}
           aria-label={copied ? 'Copied!' : 'Copy code'}
-          className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md border border-ink/15 bg-paper/70 text-ink/60 opacity-0 backdrop-blur-sm transition-opacity hover:bg-paper hover:text-ink focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent group-hover:opacity-100"
+          className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md border border-ink/15 bg-paper/70 text-muted opacity-0 backdrop-blur-sm transition-opacity hover:bg-paper hover:text-ink focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent group-hover:opacity-100"
         >
           {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
         </button>

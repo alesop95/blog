@@ -5,15 +5,15 @@ interface SectionTitleProps {
 }
 
 /**
- * Editorial section header. Small monospace label with a hairline underline.
+ * Editorial section header. Roboto Slab, upper case, with a rule in the CV colour: the CV section heading.
  */
 export function SectionTitle({ children }: SectionTitleProps) {
   return (
     <div className="mb-6 flex items-baseline gap-3">
-      <h2 className="font-mono text-xs uppercase tracking-[0.24em] text-ink/60">
+      <h2 className="font-display text-sm font-bold uppercase tracking-[0.04em] text-ink">
         {children}
       </h2>
-      <span aria-hidden className="h-px flex-1 bg-ink/15" />
+      <span aria-hidden className="h-px flex-1 bg-rule" />
     </div>
   )
 }

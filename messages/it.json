@@ -2,7 +2,8 @@
   "site": {
     "name": "Alessio Sopranzi",
     "tagline": "Ingegnere curioso, musicista, divulgatore di profondità.",
-    "description": "Scritti personali di Alessio Sopranzi all'incrocio fra ingegneria, musica, audio e la filosofia di come le cose funzionano davvero."
+    "description": "Scritti personali di Alessio Sopranzi all'incrocio fra ingegneria, musica, audio e la filosofia di come le cose funzionano davvero.",
+    "titleSuffix": "scritti"
   },
   "nav": {
     "home": "Scritti",
@@ -171,9 +172,12 @@
     }
   },
   "locale": {
-    "switchLabel": "Passa a {locale}",
-    "current": "IT",
-    "other": "EN"
+    "switchTo": {
+      "en": "Read in English",
+      "it": "Leggi in italiano",
+      "es": "Leer en español"
+    },
+    "postsInEnglish": "Gli articoli sono scritti in inglese e in italiano."
   },
   "splash": {
     "title": "Alessio Sopranzi",

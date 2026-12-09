@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { uses } from '@/config/uses'
-import { type Locale, otherLocale, usesPath } from '@/i18n/routing'
+import { type ContentLocale, contentLocales, localeTargets, usesPath } from '@/i18n/routing'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -8,18 +8,16 @@ import { Header } from './Header'
  * Shared renderer for the "uses" page (en `/uses`, it `/strumenti`). Gear &
  * software grouped by category; content lives in `src/config/uses.ts`.
  */
-export async function UsesPage({ locale }: { locale: Locale }) {
+export async function UsesPage({ locale }: { locale: ContentLocale }) {
   setRequestLocale(locale)
   const t = await getTranslations()
   const groups = uses[locale]
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
-      <Header targetPath={usesPath(otherLocale(locale))} />
+      <Header targets={localeTargets(usesPath, contentLocales)} />
       <main id="main-content" className="flex-1 pb-24 pt-12 sm:pt-20">
-        <h1 className="font-display text-4xl font-semibold tracking-tight">
-          {t('uses.title')}
-        </h1>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">{t('uses.title')}</h1>
         <p className="mt-3 max-w-prose text-ink/80">{t('uses.intro')}</p>
 
         <div className="mt-12 space-y-12">
@@ -37,9 +35,7 @@ export async function UsesPage({ locale }: { locale: Locale }) {
                     <span className="font-display text-lg font-medium sm:w-60 sm:shrink-0">
                       {item.name}
                     </span>
-                    {item.note ? (
-                      <span className="text-sm text-ink/70">{item.note}</span>
-                    ) : null}
+                    {item.note ? <span className="text-sm text-ink/70">{item.note}</span> : null}
                   </li>
                 ))}
               </ul>

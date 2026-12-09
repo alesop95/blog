@@ -3,8 +3,8 @@ import { defineRouting } from 'next-intl/routing'
 /**
  * The shape of our i18n routing.
  *
- * `localePrefix: 'always'` means every real route has either `/en/...` or
- * `/it/...` - never a bare URL. The bare root `/` is handled by a separate
+ * `localePrefix: 'always'` means every real route has `/en/...`, `/it/...`
+ * or `/es/...` - never a bare URL. The bare root `/` is handled by a separate
  * splash page (`src/app/page.tsx`) that redirects browser-side.
  *
  * NOTE on localized post paths: the post collection uses a *localized URL
@@ -18,7 +18,7 @@ import { defineRouting } from 'next-intl/routing'
  */
 
 export const routing = defineRouting({
-  locales: ['en', 'it'] as const,
+  locales: ['en', 'it', 'es'] as const,
   defaultLocale: 'en',
   localePrefix: 'always',
   pathnames: {
@@ -33,9 +33,38 @@ export function isLocale(value: string): value is Locale {
   return (routing.locales as readonly string[]).includes(value)
 }
 
-/** The locale that isn't this one. With exactly two locales, always defined. */
-export function otherLocale(locale: Locale): Locale {
-  return routing.locales.find((l) => l !== locale) ?? routing.defaultLocale
+/**
+ * The locales that have written content (posts, feeds, reviews, series, year,
+ * uses, now). Spanish is an interface-only locale (ADR-022): its home, topic
+ * pages and archive exist, and they show the English posts with a notice.
+ */
+export const contentLocales = ['en', 'it'] as const
+
+export type ContentLocale = (typeof contentLocales)[number]
+
+/** Runtime guard for the locales that have written content. */
+export function isContentLocale(value: string): value is ContentLocale {
+  return (contentLocales as readonly string[]).includes(value)
+}
+
+/** The locale whose posts a page in this locale shows: Spanish reads English. */
+export function contentLocale(locale: Locale): ContentLocale {
+  return isContentLocale(locale) ? locale : 'en'
+}
+
+/**
+ * The same page in every locale, for the language switcher. `pathFor` builds
+ * the path in a given locale; `available` lists the locales where that page
+ * exists, and the others are sent to their home. Passed to a client component,
+ * so the result is plain data.
+ */
+export function localeTargets(
+  pathFor: (locale: Locale) => string,
+  available: readonly Locale[] = routing.locales,
+): Record<Locale, string> {
+  return Object.fromEntries(
+    routing.locales.map((l) => [l, available.includes(l) ? pathFor(l) : `/${l}`]),
+  ) as Record<Locale, string>
 }
 
 /**
@@ -64,6 +93,7 @@ export function postPath(locale: Locale, slug: string): string {
  * so these helpers keep the localized word in one place.
  */
 export function tagSection(locale: Locale): string {
+  if (locale === 'es') return 'temas'
   return locale === 'it' ? 'tag' : 'tags'
 }
 
@@ -82,6 +112,7 @@ export function tagPath(locale: Locale, tag: string): string {
  * EN → `archive`, IT → `archivio`. Same static-localized-folder pattern as tags.
  */
 export function archiveSection(locale: Locale): string {
+  if (locale === 'es') return 'archivo'
   return locale === 'it' ? 'archivio' : 'archive'
 }
 

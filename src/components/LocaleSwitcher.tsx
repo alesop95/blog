@@ -1,79 +1,64 @@
 'use client'
 
 import type { Route } from 'next'
-import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { type Locale, otherLocale as getOtherLocale, postPath } from '@/i18n/routing'
+import { useLocale, useTranslations } from 'next-intl'
+import { type Locale, routing } from '@/i18n/routing'
 
 interface LocaleSwitcherProps {
   /**
-   * For post pages, pass the slug of the translation in the OTHER locale,
-   * if it exists. The switcher will navigate to that exact translation
-   * instead of falling back to the home of the other locale.
+   * The same page in each locale, already resolved by the page (see
+   * `localeTargets` in `@/i18n/routing`). A locale missing from the record, or
+   * no record at all, sends the reader to that locale's home: a post without a
+   * translation, or a page Spanish does not have (ADR-003, ADR-022).
    */
-  translationSlug?: string | null
-  /**
-   * For any other page with a deterministic equivalent in the other locale
-   * (tag index/page, archive, reviews, series, year, uses, now), pass that
-   * path already resolved to the OTHER locale - e.g. `tagsIndexPath('en')`
-   * when currently on `/it/tag`. Ignored if `translationSlug` is set.
-   */
-  targetPath?: string | null
+  targets?: Partial<Record<Locale, string>> | null
 }
 
 const STORAGE_KEY = 'preferred-locale'
 
 /**
- * IT / EN toggle.
- * • Click → writes preference to localStorage (so the root splash respects it)
- *           then navigates to the equivalent page in the other locale.
- * • On a post page with a known gemella → goes to that translation
- *   (`postPath` builds the localized URL, e.g. /it/articoli/...).
- * • On a page with a deterministic other-locale equivalent (tags, archive,
- *   reviews, series, year, uses, now) → `targetPath`, precomputed by the page.
- * • Otherwise (home, or a post without an articleId twin) → the other-locale
- *   home; a missing twin can't map to an equivalent slug (ADR-003).
- *
- * Uses the plain `next/navigation` router because post URLs are real localized
- * routes now, not next-intl `pathnames` (see ADR-006). The router applies the
- * basePath automatically.
+ * EN · IT · ES. The current language is plain text; the other two are buttons.
+ * A click stores the choice (the root splash reads it) and moves to the same
+ * page in that language. Uses the plain `next/navigation` router because
+ * localized paths are real routes, not next-intl `pathnames` (ADR-006); the
+ * router applies the basePath.
  */
-export function LocaleSwitcher({ translationSlug, targetPath }: LocaleSwitcherProps) {
+export function LocaleSwitcher({ targets = null }: LocaleSwitcherProps) {
   const currentLocale = useLocale() as Locale
   const t = useTranslations('locale')
   const router = useRouter()
 
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-
-  const nextLocale = getOtherLocale(currentLocale)
-
-  const handleClick = () => {
+  const go = (locale: Locale) => {
     try {
-      localStorage.setItem(STORAGE_KEY, nextLocale)
+      localStorage.setItem(STORAGE_KEY, locale)
     } catch {
       // localStorage can throw in private/embedded modes - non-fatal.
     }
-
-    const target = translationSlug
-      ? postPath(nextLocale, translationSlug)
-      : targetPath ?? `/${nextLocale}`
-    router.replace(target as Route)
+    router.replace((targets?.[locale] ?? `/${locale}`) as Route)
   }
 
-  // Until mounted, render the same label as on the server (current locale)
-  // to avoid a hydration mismatch.
-  const visibleLabel = mounted ? t('other') : t('current')
-
   return (
-    <button
-      type="button"
-      onClick={handleClick}
-      aria-label={t('switchLabel', { locale: nextLocale.toUpperCase() })}
-      className="inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2.5 font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    >
-      {visibleLabel}
-    </button>
+    <ul className="flex items-center font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em]">
+      {routing.locales.map((locale) => (
+        <li key={locale}>
+          {locale === currentLocale ? (
+            <span aria-current="true" className="inline-flex h-9 items-center px-1.5 uppercase text-ink">
+              {locale}
+            </span>
+          ) : (
+            <button
+              type="button"
+              lang={locale}
+              onClick={() => go(locale)}
+              aria-label={t(`switchTo.${locale}`)}
+              className="inline-flex h-9 items-center px-1.5 uppercase text-ink/70 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {locale}
+            </button>
+          )}
+        </li>
+      ))}
+    </ul>
   )
 }

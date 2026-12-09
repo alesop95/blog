@@ -1,8 +1,8 @@
 import type { Route } from 'next'
-import { useFormatter, useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
+import { useFormatter, useTranslations } from 'next-intl'
 import { ViewTransition } from 'react'
-import { type Locale, postPath } from '@/i18n/routing'
+import { postPath } from '@/i18n/routing'
 import type { Post } from '@/lib/posts'
 
 interface PostsListProps {
@@ -24,12 +24,9 @@ export function PostsList({ posts, headingLevel = 2 }: PostsListProps) {
   const Heading = `h${headingLevel}` as const
   const t = useTranslations()
   const format = useFormatter()
-  const locale = useLocale() as Locale
 
   if (posts.length === 0) {
-    return (
-      <p className="font-mono text-sm text-ink/60">{t('home.emptyState')}</p>
-    )
+    return <p className="font-mono text-sm text-muted">{t('home.emptyState')}</p>
   }
 
   return (
@@ -37,7 +34,7 @@ export function PostsList({ posts, headingLevel = 2 }: PostsListProps) {
       {posts.map((post) => (
         <li key={post.slug}>
           <Link
-            href={postPath(locale, post.slug) as Route}
+            href={postPath(post.locale, post.slug) as Route}
             className="group flex flex-col gap-1.5 py-5 transition-colors hover:text-accent sm:flex-row sm:items-baseline sm:gap-6"
           >
             <time

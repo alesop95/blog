@@ -1,10 +1,10 @@
 import 'katex/dist/katex.min.css'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Metadata, Route } from 'next'
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
-import { MDXRemote } from 'next-mdx-remote/rsc'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
+import { MDXRemote } from 'next-mdx-remote/rsc'
 import { ViewTransition } from 'react'
 import { Comments } from '@/components/Comments'
 import { Footer } from '@/components/Footer'
@@ -16,13 +16,15 @@ import { SectionTitle } from '@/components/SectionTitle'
 import { Toc } from '@/components/Toc'
 import { siteConfig } from '@/config/site'
 import {
-  isLocale,
+  type ContentLocale,
+  contentLocales,
+  isContentLocale,
   postPath,
   postSection,
-  routing,
   seriesIndexPath,
   tagPath,
 } from '@/i18n/routing'
+import { mdxOptions } from '@/lib/mdx'
 import {
   getAdjacentPosts,
   getAllSlugs,
@@ -32,7 +34,6 @@ import {
   getTranslation,
   seriesSlug,
 } from '@/lib/posts'
-import { mdxOptions } from '@/lib/mdx'
 import { extractToc } from '@/lib/toc'
 
 /** Posts longer than this (in words) get an auto-generated Table of Contents. */
@@ -55,7 +56,7 @@ export const dynamicParams = false
 
 export async function generateStaticParams() {
   const params: { locale: string; section: string; slug: string }[] = []
-  for (const locale of routing.locales) {
+  for (const locale of contentLocales) {
     const slugs = await getAllSlugs(locale)
     for (const slug of slugs) {
       params.push({ locale, section: postSection(locale), slug })
@@ -70,11 +71,9 @@ export async function generateStaticParams() {
 
 type Params = Promise<{ locale: string; section: string; slug: string }>
 
-export async function generateMetadata({
-  params,
-}: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, section, slug } = await params
-  if (!isLocale(locale) || section !== postSection(locale)) return {}
+  if (!isContentLocale(locale) || section !== postSection(locale)) return {}
   const post = await getPostBySlug(locale, slug)
   if (!post) return {}
 
@@ -120,7 +119,7 @@ export async function generateMetadata({
 
 export default async function PostPage({ params }: { params: Params }) {
   const { locale, section, slug } = await params
-  if (!isLocale(locale) || section !== postSection(locale)) notFound()
+  if (!isContentLocale(locale) || section !== postSection(locale)) notFound()
   setRequestLocale(locale)
 
   const post = await getPostBySlug(locale, slug)
@@ -134,9 +133,7 @@ export default async function PostPage({ params }: { params: Params }) {
   const f = post.frontmatter
 
   // Series banner data (Phase 4): position of this post within its series arc.
-  const seriesPosts = f.series
-    ? await getSeriesPosts(locale, seriesSlug(f.series.name))
-    : []
+  const seriesPosts = f.series ? await getSeriesPosts(locale, seriesSlug(f.series.name)) : []
   const seriesIndex = seriesPosts.findIndex((p) => p.slug === slug) + 1
 
   const toc = extractToc(post.content)
@@ -182,7 +179,14 @@ export default async function PostPage({ params }: { params: Params }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
       <ReadingProgress />
-      <Header translationSlug={translation?.slug ?? null} />
+      <Header
+        targets={{
+          [post.locale]: postPath(post.locale, post.slug),
+          ...(translation
+            ? { [translation.locale]: postPath(translation.locale, translation.slug) }
+            : {}),
+        }}
+      />
 
       <main id="main-content" className="flex-1 pb-24 pt-12 sm:pt-20">
         {/* data-pagefind-body marks this as searchable content; only pages that
@@ -239,9 +243,7 @@ export default async function PostPage({ params }: { params: Params }) {
             {f.series ? (
               <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-ink/70">
                 <Link
-                  href={
-                    `${seriesIndexPath(locale)}#${seriesSlug(f.series.name)}` as Route
-                  }
+                  href={`${seriesIndexPath(locale)}#${seriesSlug(f.series.name)}` as Route}
                   className="text-accent transition-colors hover:opacity-75"
                 >
                   {t('series.inSeries')} {f.series.name}
@@ -266,11 +268,7 @@ export default async function PostPage({ params }: { params: Params }) {
           {showToc ? <Toc entries={toc} label={t('post.contents')} /> : null}
 
           <div className={f.dropCap ? 'prose prose--dropcap' : 'prose'}>
-            <MDXRemote
-              source={post.content}
-              components={mdxComponents}
-              options={mdxOptions}
-            />
+            <MDXRemote source={post.content} components={mdxComponents} options={mdxOptions} />
           </div>
 
           {related.length > 0 && (
@@ -347,7 +345,7 @@ function AdjacentLink({
   title,
   align = 'left',
 }: {
-  locale: 'en' | 'it'
+  locale: ContentLocale
   direction: string
   slug: string
   title: string

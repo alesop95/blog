@@ -1,7 +1,7 @@
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
 import { now } from '@/config/now'
 import { siteConfig } from '@/config/site'
-import { type Locale, nowPath, otherLocale } from '@/i18n/routing'
+import { type ContentLocale, contentLocales, localeTargets, nowPath } from '@/i18n/routing'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { Spotify } from './Spotify'
@@ -10,7 +10,7 @@ import { Spotify } from './Spotify'
  * Shared renderer for the "now" page (en `/now`, it `/ora`). A snapshot of
  * current focus; content lives in `src/config/now.ts`.
  */
-export async function NowPage({ locale }: { locale: Locale }) {
+export async function NowPage({ locale }: { locale: ContentLocale }) {
   setRequestLocale(locale)
   const t = await getTranslations()
   const format = await getFormatter()
@@ -19,11 +19,9 @@ export async function NowPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
-      <Header targetPath={nowPath(otherLocale(locale))} />
+      <Header targets={localeTargets(nowPath, contentLocales)} />
       <main id="main-content" className="flex-1 pb-24 pt-12 sm:pt-20">
-        <h1 className="font-display text-4xl font-semibold tracking-tight">
-          {t('now.title')}
-        </h1>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">{t('now.title')}</h1>
         <p className="mt-3 max-w-prose text-ink/80">{t('now.intro')}</p>
 
         <ul className="mt-10 max-w-prose space-y-4">

@@ -1,8 +1,9 @@
 import type { Route } from 'next'
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
 import Link from 'next/link'
-import { archivePath, type Locale, otherLocale, postPath } from '@/i18n/routing'
+import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
+import { archivePath, type Locale, localeTargets, postPath } from '@/i18n/routing'
 import { getPostsByYear } from '@/lib/posts'
+import { ContentLanguageNotice } from './ContentLanguageNotice'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -19,27 +20,24 @@ export async function ArchivePage({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
-      <Header targetPath={archivePath(otherLocale(locale))} />
+      <Header targets={localeTargets(archivePath)} />
       <main id="main-content" className="flex-1 pb-24 pt-12 sm:pt-20">
-        <h1 className="font-display text-4xl font-semibold tracking-tight">
-          {t('archive.title')}
-        </h1>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">{t('archive.title')}</h1>
         <p className="mt-3 text-ink/70">{t('archive.intro')}</p>
 
         {groups.length === 0 ? (
-          <p className="mt-8 font-mono text-sm text-ink/60">{t('archive.empty')}</p>
+          <p className="mt-8 font-mono text-sm text-muted">{t('archive.empty')}</p>
         ) : (
           <div className="mt-10 space-y-12">
+            <ContentLanguageNotice locale={locale} />
             {groups.map(({ year, posts }) => (
               <section key={year}>
-                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-ink/70">
-                  {year}
-                </h2>
+                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-ink/70">{year}</h2>
                 <ul className="mt-3 divide-y divide-ink/10">
                   {posts.map((post) => (
                     <li key={post.slug}>
                       <Link
-                        href={postPath(locale, post.slug) as Route}
+                        href={postPath(post.locale, post.slug) as Route}
                         className="group flex flex-col gap-1 py-3.5 transition-colors hover:text-accent sm:flex-row sm:items-baseline sm:gap-5"
                       >
                         <time

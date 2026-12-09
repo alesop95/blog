@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import { siteConfig } from '@/config/site'
 
 /**
- * Wordmark, not an icon. Set in Fraunces - the site's display serif -
+ * Wordmark, not an icon. Set in Roboto Slab - the CV and site heading face -
  * with a tight letterspacing for a print-editorial feel.
  *
  * Rendered ONLY in the home hero (the one place the full name shows), so it is
@@ -22,7 +22,7 @@ export function Logo() {
       <span className="font-display text-3xl font-semibold tracking-tight text-ink">
         {siteConfig.name}
       </span>
-      <span className="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-ink/60">
+      <span className="mt-2 font-sans text-base font-normal text-muted">
         {t('nav.home')}
       </span>
     </h1>

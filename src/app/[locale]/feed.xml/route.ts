@@ -1,22 +1,19 @@
 import { notFound } from 'next/navigation'
+import { contentLocales, isContentLocale } from '@/i18n/routing'
 import { buildFeed } from '@/lib/feed'
-import { isLocale, routing } from '@/i18n/routing'
 
 // Force static rendering - the feed is rebuilt with the rest of the site.
 export const dynamic = 'force-static'
 
 export async function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }))
+  return contentLocales.map((locale) => ({ locale }))
 }
 
 type Params = Promise<{ locale: string }>
 
-export async function GET(
-  request: Request,
-  { params }: { params: Params },
-) {
+export async function GET(request: Request, { params }: { params: Params }) {
   const { locale } = await params
-  if (!isLocale(locale)) notFound()
+  if (!isContentLocale(locale)) notFound()
 
   const format = new URL(request.url).searchParams.get('format')
   const feed = await buildFeed(locale)

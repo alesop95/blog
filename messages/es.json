@@ -1,0 +1,188 @@
+{
+  "site": {
+    "name": "Alessio Sopranzi",
+    "tagline": "Ingeniero movido por la curiosidad, músico, explorador a fondo.",
+    "description": "Escritos personales de Alessio Sopranzi en el cruce entre ingeniería, música, audio y la filosofía de cómo funcionan realmente las cosas.",
+    "titleSuffix": "escritos"
+  },
+  "nav": {
+    "home": "Escritos",
+    "writings": "Escritos"
+  },
+  "home": {
+    "sectionAbout": "Sobre mí",
+    "sectionWritings": "Escritos",
+    "emptyState": "Todavía no hay nada. El primer artículo está en camino."
+  },
+  "post": {
+    "minRead": "{minutes} min de lectura",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "contents": "Contenido",
+    "sectionMoreWritings": "Más escritos",
+    "tagsLabel": "Temas",
+    "publishedOn": "Publicado el {date}",
+    "updatedOn": "Actualizado el {date}",
+    "related": "Escritos relacionados"
+  },
+  "tags": {
+    "title": "Temas",
+    "intro": "Los escritos, ordenados por tema.",
+    "taggedTitle": "Tema «{tag}»",
+    "count": "{count, plural, one {# escrito} other {# escritos}}",
+    "all": "Todos los temas",
+    "empty": "Todavía no hay temas.",
+    "noPosts": "Aún no hay nada escrito aquí: el tema es real, los escritos llegarán."
+  },
+  "topics": {
+    "musicTheory": {
+      "title": "Teoría musical y guitarra",
+      "description": "Guitarrista solista desde 2008, con clases particulares y experiencia en directo y en grabación de estudio. Me atraen las piezas técnicamente exigentes y el fingerstyle acústico. Una base sólida en producción musical profesional y en electrónica de audio analógica. También bajista autodidacta y, durante un tiempo, batería autodidacta, sobre todo por el reto personal y por diversión. Trabajo en un libro que propone una lectura original de la armonía occidental a través de un estudio analítico de las dominantes secundarias, escrito con una cadena de herramientas reproducible en LaTeX y LilyPond (harmony-book)."
+    },
+    "audiophile": {
+      "title": "Escucha audiófila",
+      "description": "Me interesa optimizar toda la cadena de audio para una escucha de alta fidelidad: equipos de nivel profesional, DAC externos, masters digitales de alta calidad. Dedicado a la escucha crítica y al ajuste fino."
+    },
+    "personalFinance": {
+      "title": "Finanzas personales",
+      "description": "Muy interesado en las finanzas personales y en cómo funcionan de verdad los instrumentos financieros, aplico principios sólidos de forma independiente a mi propia cartera de inversión. Estudio finanzas cuantitativas a través de las matemáticas, la programación y herramientas propias."
+    },
+    "gaming": {
+      "title": "Videojuegos",
+      "description": "Especialmente ligado a la franquicia Pokémon desde 1999: una huella duradera de la infancia que afinó mis capacidades cognitivas y mi vocabulario en inglés. También disfruto de los juegos de plataformas y los RPG de acción, por la narrativa, la estrategia y el reto coleccionista de la exploración y la atención al detalle."
+    },
+    "collecting": {
+      "title": "Coleccionismo de cartas",
+      "description": "Coleccionista de cartas Pokémon vintage, con colecciones completas de las épocas WOTC y EX. He construido una herramienta local para registrar la colección y mantener actualizado su valor de mercado. Participo activamente en subastas verificadas junto a otros coleccionistas."
+    },
+    "tutoring": {
+      "title": "Clases particulares",
+      "description": "Clases individuales de Cálculo, Electrónica, Informática, Telecomunicaciones y Física: explico ideas complejas de forma clara e intuitiva para que los estudiantes mejoren de verdad."
+    },
+    "psychology": {
+      "title": "Psicología",
+      "description": "Doy mucha importancia a la salud mental, incluida la regulación emocional. Me interesa comprender la neurodiversidad, con atención al TEA, leyendo y viendo contenidos sobre el tema. Atento a cómo la discapacidad influye en la inclusión social y en el desarrollo personal en cada etapa de la vida. Participo activamente en un proceso de terapia de pareja basado en la Terapia Focalizada en las Emociones (EFT), que ha transformado de forma profunda y positiva mi conciencia emocional, mi regulación y mis habilidades relacionales."
+    },
+    "homeOptimization": {
+      "title": "Optimización doméstica",
+      "description": "Experiencia con seguros de automóvil, con un buen conocimiento de la estructura de las pólizas, los precios y la gestión de siniestros. Capaz de analizar y optimizar las facturas de luz y gas, encontrando oportunidades de ahorro. Me manejo con el mantenimiento básico de la casa, pequeñas reparaciones y soluciones prácticas de domótica sencilla. Capaz de organizar y gestionar con eficiencia la documentación del hogar. Atento al detalle, con un enfoque de resolución de problemas en las tareas cotidianas."
+    },
+    "linux": {
+      "title": "Linux",
+      "description": "Disfruto configurando distintas distribuciones de Linux para distintos usos personales. Me centro en conocer Ubuntu a fondo y en adaptar el sistema a necesidades concretas. Sigo de cerca las novedades."
+    },
+    "digitalEcosystem": {
+      "title": "Ecosistema digital",
+      "description": "Experiencia configurando y optimizando dispositivos Samsung y servicios en la nube de Microsoft para flujos de trabajo personales productivos. Me manejo con la configuración de calendarios, contactos y sincronización entre dispositivos, atendiendo a la eficiencia y a la organización de los datos. Prioridad en la privacidad, con separación de cuentas y gestión de permisos, sin perder fluidez entre servicios y dispositivos."
+    },
+    "android": {
+      "title": "Personalización de Android",
+      "description": "Conozco cómo funciona Android por dentro, desde la perspectiva de un desarrollador. Experiencia personalizando un dispositivo con ROM personalizadas y fastboot. También atento a las especificaciones y los ajustes de las cámaras digitales de calidad."
+    },
+    "threeDPrinting": {
+      "title": "Impresión 3D",
+      "description": "Prototipos decorativos en filamento PLA, con optimización de la impresión, retirada de soportes, posprocesado y acabado de superficies con herramientas rotativas. Pintura acrílica aplicada directamente sobre PLA, con imprimación para plásticos cuando hace falta y una capa final de barniz protector."
+    },
+    "dataAnalysis": {
+      "title": "Análisis de datos",
+      "description": "Experiencia construyendo modelos en Excel para estadística descriptiva y seguimiento temporal de conjuntos de datos personales. Me centro en analizar patrones de uso mediante registros de tiempo y en extraer conclusiones de datos reales de comportamiento. He aplicado métodos de diagnóstico para seguir la evolución y la degradación de las baterías de un patinete eléctrico, con datos recogidos por mí, para valorar la eficiencia, el comportamiento de carga y los cambios de capacidad a largo plazo."
+    },
+    "puzzles": {
+      "title": "Rompecabezas",
+      "description": "Un interés personal de largo recorrido (normalmente rompecabezas de 1500 piezas) como actividad de ocio para despejar la mente. Temas que van de ilustraciones y motivos animados a pinturas clásicas y paisajes panorámicos."
+    },
+    "educationTheory": {
+      "title": "Teoría de la educación",
+      "description": "Estudio ciencias de la educación por interés personal: psicología, pedagogía, didáctica, teorías del aprendizaje y creatividad. Una aportación a mi formación profesional e intelectual sobre los procesos de enseñanza y aprendizaje."
+    },
+    "songwriting": {
+      "title": "Composición de canciones",
+      "description": "Escribo canciones por mi cuenta, centrado en la letra y en construir la melodía sobre armonías desnudas de guitarra acústica. Un proceso creativo guiado por la expresión emocional personal y por mis influencias del rock y de la canción de autor."
+    }
+  },
+  "archive": {
+    "title": "Archivo",
+    "intro": "Todos los escritos, por año.",
+    "empty": "Todavía no hay nada en el archivo."
+  },
+  "review": {
+    "rating": "{value} de 5",
+    "source": "Fuente"
+  },
+  "reviews": {
+    "title": "Reseñas",
+    "intro": "Notas de escucha y reflexiones: música, libros y más.",
+    "empty": "Todavía no hay reseñas.",
+    "badge": "Reseña"
+  },
+  "series": {
+    "title": "Series",
+    "intro": "Escritos en varias partes, en orden de lectura.",
+    "empty": "Todavía no hay series.",
+    "count": "{count, plural, one {# parte} other {# partes}}",
+    "all": "Todas las series",
+    "inSeries": "Parte de la serie",
+    "position": "{index} de {total}"
+  },
+  "year": {
+    "title": "{year} en resumen",
+    "intro": "Una mirada a lo escrito en {year}.",
+    "summary": "{count, plural, one {# escrito} other {# escritos}} · {words} palabras",
+    "topTags": "Temas recurrentes"
+  },
+  "uses": {
+    "title": "Herramientas",
+    "intro": "El equipo y el software detrás de la música y de la escritura: una lista viva que cambia con el banco de trabajo."
+  },
+  "now": {
+    "title": "Ahora",
+    "intro": "En qué estoy centrado ahora: una instantánea, no una cronología.",
+    "updated": "Actualizado el {date}",
+    "listening": "En bucle"
+  },
+  "newsletter": {
+    "title": "La carta ocasional",
+    "description": "De vez en cuando, un aviso cuando se publica algo nuevo: sin ruido, y fácil de dejar.",
+    "placeholder": "tu@email.com",
+    "subscribe": "Suscribirse"
+  },
+  "search": {
+    "open": "Buscar",
+    "label": "Buscar en los escritos",
+    "close": "Cerrar la búsqueda",
+    "placeholder": "Buscar en los escritos…",
+    "noResults": "Sin resultados.",
+    "unavailable": "La búsqueda funciona en el sitio publicado (no en desarrollo local)."
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "footer": {
+    "copyright": "© {year} Alessio Sopranzi",
+    "rss": "RSS",
+    "sitemap": "Mapa del sitio",
+    "credit": "Hecho con Next.js y Tailwind. Código en GitHub."
+  },
+  "theme": {
+    "ariaLabel": "Tema: {current}. Pulsa para cambiar a {next}.",
+    "modes": {
+      "light": "claro",
+      "dark": "oscuro",
+      "system": "sistema"
+    }
+  },
+  "locale": {
+    "switchTo": {
+      "en": "Read in English",
+      "it": "Leggi in italiano",
+      "es": "Leer en español"
+    },
+    "postsInEnglish": "Los artículos están escritos en inglés y en italiano: aquí se muestra la versión inglesa."
+  },
+  "splash": {
+    "title": "Alessio Sopranzi",
+    "fallbackText": "Elige un idioma:",
+    "linkEn": "English",
+    "linkIt": "Italiano"
+  }
+}

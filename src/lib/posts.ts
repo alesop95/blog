@@ -15,8 +15,8 @@ import { join } from 'node:path'
 import matter from 'gray-matter'
 import readingTime from 'reading-time'
 import { z } from 'zod'
-import type { Locale } from '@/i18n/routing'
-import { routing } from '@/i18n/routing'
+import type { ContentLocale, Locale } from '@/i18n/routing'
+import { contentLocale, contentLocales } from '@/i18n/routing'
 
 const POSTS_ROOT = join(process.cwd(), 'content', 'posts')
 
@@ -89,7 +89,8 @@ export const PostFrontmatterSchema = z.object({
 export type PostFrontmatter = z.infer<typeof PostFrontmatterSchema>
 
 export interface Post {
-  locale: Locale
+  /** The language the post is written in: never Spanish (ADR-022). */
+  locale: ContentLocale
   slug: string
   frontmatter: PostFrontmatter
   content: string
@@ -103,7 +104,7 @@ export interface Post {
  * Read & parse a single post by (locale, slug).
  * Throws if the file is missing or the frontmatter is malformed.
  */
-async function readPost(locale: Locale, slug: string): Promise<Post> {
+async function readPost(locale: ContentLocale, slug: string): Promise<Post> {
   const filePath = join(POSTS_ROOT, locale, `${slug}.mdx`)
   const raw = await readFile(filePath, 'utf-8')
   const { data, content } = matter(raw)
@@ -134,9 +135,15 @@ async function readPost(locale: Locale, slug: string): Promise<Post> {
 /**
  * Cached post collection per locale. Read once per build.
  */
-const postCache = new Map<Locale, Post[]>()
+const postCache = new Map<ContentLocale, Post[]>()
 
-async function loadPostsForLocale(locale: Locale): Promise<Post[]> {
+/**
+ * The posts a page in `requested` shows. Spanish has no posts of its own and
+ * reads the English ones (ADR-022), so every caller gets posts whose `locale`
+ * is the language they are written in.
+ */
+async function loadPostsForLocale(requested: Locale): Promise<Post[]> {
+  const locale = contentLocale(requested)
   const cached = postCache.get(locale)
   if (cached) return cached
 
@@ -157,14 +164,9 @@ async function loadPostsForLocale(locale: Locale): Promise<Post[]> {
   const posts = await Promise.all(slugs.map((slug) => readPost(locale, slug)))
 
   const visible =
-    process.env.NODE_ENV === 'production'
-      ? posts.filter((p) => !p.frontmatter.draft)
-      : posts
+    process.env.NODE_ENV === 'production' ? posts.filter((p) => !p.frontmatter.draft) : posts
 
-  visible.sort(
-    (a, b) =>
-      b.frontmatter.date.getTime() - a.frontmatter.date.getTime(),
-  )
+  visible.sort((a, b) => b.frontmatter.date.getTime() - a.frontmatter.date.getTime())
 
   postCache.set(locale, visible)
   return visible
@@ -179,16 +181,11 @@ export async function getAllPosts(locale: Locale): Promise<Post[]> {
 }
 
 export async function getAllPostsAcrossLocales(): Promise<Post[]> {
-  const buckets = await Promise.all(
-    routing.locales.map((l) => loadPostsForLocale(l)),
-  )
+  const buckets = await Promise.all(contentLocales.map((l) => loadPostsForLocale(l)))
   return buckets.flat()
 }
 
-export async function getPostBySlug(
-  locale: Locale,
-  slug: string,
-): Promise<Post | null> {
+export async function getPostBySlug(locale: Locale, slug: string): Promise<Post | null> {
   const all = await loadPostsForLocale(locale)
   return all.find((p) => p.slug === slug) ?? null
 }
@@ -261,10 +258,7 @@ export async function getAllSeries(locale: Locale): Promise<SeriesSummary[]> {
  * (missing order last), then oldest-first. Note this is the reverse of the
  * default date-desc collection order - a series reads front to back.
  */
-export async function getSeriesPosts(
-  locale: Locale,
-  slug: string,
-): Promise<Post[]> {
+export async function getSeriesPosts(locale: Locale, slug: string): Promise<Post[]> {
   const all = await loadPostsForLocale(locale)
   return all
     .filter((p) => p.frontmatter.series && seriesSlug(p.frontmatter.series.name) === slug)
@@ -277,18 +271,13 @@ export async function getSeriesPosts(
 }
 
 /** Visible posts in a locale carrying the given tag (already date-sorted). */
-export async function getPostsByTag(
-  locale: Locale,
-  tag: string,
-): Promise<Post[]> {
+export async function getPostsByTag(locale: Locale, tag: string): Promise<Post[]> {
   const all = await loadPostsForLocale(locale)
   return all.filter((p) => p.frontmatter.tags.includes(tag))
 }
 
 /** Visible posts grouped by year, newest year first (posts stay date-sorted). */
-export async function getPostsByYear(
-  locale: Locale,
-): Promise<{ year: number; posts: Post[] }[]> {
+export async function getPostsByYear(locale: Locale): Promise<{ year: number; posts: Post[] }[]> {
   const all = await loadPostsForLocale(locale)
   const groups = new Map<number, Post[]>()
   for (const post of all) {
@@ -297,20 +286,14 @@ export async function getPostsByYear(
     bucket.push(post)
     groups.set(year, bucket)
   }
-  return [...groups.entries()]
-    .sort((a, b) => b[0] - a[0])
-    .map(([year, posts]) => ({ year, posts }))
+  return [...groups.entries()].sort((a, b) => b[0] - a[0]).map(([year, posts]) => ({ year, posts }))
 }
 
 /**
  * Posts related to a given one by shared tags, same locale. Ranked by number of
  * shared tags (desc), then recency. Excludes the post itself. Empty if no tags.
  */
-export async function getRelatedPosts(
-  locale: Locale,
-  slug: string,
-  limit = 3,
-): Promise<Post[]> {
+export async function getRelatedPosts(locale: Locale, slug: string, limit = 3): Promise<Post[]> {
   const all = await loadPostsForLocale(locale)
   const current = all.find((p) => p.slug === slug)
   if (!current || current.frontmatter.tags.length === 0) return []
@@ -352,12 +335,9 @@ export async function getAdjacentPosts(
 export async function getTranslation(post: Post): Promise<Post | null> {
   if (!post.frontmatter.articleId) return null
 
-  const otherLocale = routing.locales.find((l) => l !== post.locale)
+  const otherLocale = contentLocales.find((l) => l !== post.locale)
   if (!otherLocale) return null
 
   const others = await loadPostsForLocale(otherLocale)
-  return (
-    others.find((p) => p.frontmatter.articleId === post.frontmatter.articleId) ??
-    null
-  )
+  return others.find((p) => p.frontmatter.articleId === post.frontmatter.articleId) ?? null
 }

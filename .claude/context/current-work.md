@@ -6,6 +6,10 @@ Riscontro storico: **2026-07-13** · Session #10 continued again - **Now page + 
 
 Per il piano corrente usare `.claude/roadmap.md`, per i vincoli `.claude/CLAUDE.md`, per il dettaglio tecnico `.claude/architecture.md` e per le decisioni `.claude/decisions/`. Le date e gli esiti storici non sono prove nuove.
 
+## Session #12 - 2026-12-09
+
+Spagnolo aggiunto come lingua dell'interfaccia (ADR-022). Riscontro sul codice di questa sessione: `pnpm typecheck` pulito, `pnpm lint` 32 avvisi come prima, `pnpm test` 15/15, `pnpm build` completa con 17 cartelle in `out/es/temas` (indice più sedici temi) e `out/es/archivo`; sitemap con 16 pagine `/es/temas/` e i loro alternati, nessuna pagina spagnola di recensioni, serie o feed. Prova di accessibilità (`tests/e2e/a11y.spec.ts`, con quattro pagine spagnole aggiunte): 10 verdi e 9 rosse per contrasto di testi grigi preesistenti (titoli di sezione e contatori), non introdotti qui; il selettore nuovo, rosso alla prima corsa per contrasto, è stato portato a `text-ink/70`. Le istantanee visive di `visual.spec.ts` cambieranno con il selettore e col design.
+
 ## Session #11 - 2026-11-20
 
 Riscontro applicativo nuovo, preso con i `node_modules` installati il 2026-06-03 (ancora integri grazie ai collegamenti fisici, benché lo store da cui provenivano sia stato rimosso): `pnpm typecheck` esce a 0; `pnpm test` dà 15 prove passate su 15 (Vitest 4.1.8, un file); `pnpm lint` esce a 0 con 32 avvisi e 1 info su 90 file, dopo aver escluso `.claude/**` e `.agents/**` dal perimetro di Biome (i 5 errori `useNodejsImportProtocol` stavano in 3 file JavaScript del template, che l'allineamento sovrascrive); `pnpm build` completa (icone, OG, `next build`, Pagefind) ed esce a 0.

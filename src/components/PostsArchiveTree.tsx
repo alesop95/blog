@@ -19,7 +19,7 @@ export function PostsArchiveTree({ posts }: { posts: Post[] }) {
   const format = useFormatter()
 
   if (posts.length === 0) {
-    return <p className="font-mono text-sm text-ink/60">{t('home.emptyState')}</p>
+    return <p className="font-mono text-sm text-muted">{t('home.emptyState')}</p>
   }
 
   // Group date-desc posts into year -> month, preserving insertion (newest-first)
@@ -61,7 +61,7 @@ export function PostsArchiveTree({ posts }: { posts: Post[] }) {
               <span className="font-mono text-sm font-medium uppercase tracking-[0.2em] tabular-nums text-ink/85">
                 {year}
               </span>
-              <span className="font-mono text-[0.72rem] text-ink/55">
+              <span className="font-mono text-[0.72rem] text-muted">
                 {t('tags.count', { count: yearCount })}
               </span>
             </summary>
@@ -85,7 +85,7 @@ export function PostsArchiveTree({ posts }: { posts: Post[] }) {
                       <span className="font-display text-base capitalize text-ink/85">
                         {format.dateTime(first.frontmatter.date, { month: 'long' })}
                       </span>
-                      <span className="font-mono text-[0.72rem] text-ink/55">
+                      <span className="font-mono text-[0.72rem] text-muted">
                         {t('tags.count', { count: monthPosts.length })}
                       </span>
                     </summary>

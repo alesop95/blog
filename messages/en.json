@@ -2,7 +2,8 @@
   "site": {
     "name": "Alessio Sopranzi",
     "tagline": "Curiosity-driven engineer, musician, deep-diver.",
-    "description": "Personal writings of Alessio Sopranzi at the intersection of engineering, music, audio, and the philosophy of how things actually work."
+    "description": "Personal writings of Alessio Sopranzi at the intersection of engineering, music, audio, and the philosophy of how things actually work.",
+    "titleSuffix": "writings"
   },
   "nav": {
     "home": "Writings",
@@ -171,9 +172,12 @@
     }
   },
   "locale": {
-    "switchLabel": "Switch to {locale}",
-    "current": "EN",
-    "other": "IT"
+    "switchTo": {
+      "en": "Read in English",
+      "it": "Leggi in italiano",
+      "es": "Leer en español"
+    },
+    "postsInEnglish": "Posts are written in English and Italian."
   },
   "splash": {
     "title": "Alessio Sopranzi",

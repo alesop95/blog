@@ -1,8 +1,8 @@
 import type { Route } from 'next'
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { type Locale, otherLocale, tagPath, yearPath } from '@/i18n/routing'
+import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
+import { contentLocales, type Locale, localeTargets, tagPath, yearPath } from '@/i18n/routing'
 import { getPostsByYear } from '@/lib/posts'
 import { Footer } from './Footer'
 import { Header } from './Header'
@@ -15,13 +15,7 @@ const TOP_TAGS = 6
  * the year's recurring topics, then the posts. One page per year that has posts
  * (en `/year/[year]`, it `/anno/[year]`).
  */
-export async function YearReviewPage({
-  locale,
-  year,
-}: {
-  locale: Locale
-  year: number
-}) {
+export async function YearReviewPage({ locale, year }: { locale: Locale; year: number }) {
   setRequestLocale(locale)
   const t = await getTranslations()
   const format = await getFormatter()
@@ -46,7 +40,7 @@ export async function YearReviewPage({
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
-      <Header targetPath={yearPath(otherLocale(locale), year)} />
+      <Header targets={localeTargets((l) => yearPath(l, year), contentLocales)} />
       <main id="main-content" className="flex-1 pb-24 pt-12 sm:pt-20">
         <h1 className="font-display text-4xl font-semibold tracking-tight">
           {t('year.title', { year })}
@@ -58,7 +52,7 @@ export async function YearReviewPage({
 
         {topTags.length > 0 ? (
           <section className="mt-8">
-            <h2 className="font-mono text-xs uppercase tracking-[0.24em] text-ink/60">
+            <h2 className="font-mono text-xs uppercase tracking-[0.24em] text-muted">
               {t('year.topTags')}
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">

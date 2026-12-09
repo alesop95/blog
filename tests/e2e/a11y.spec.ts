@@ -25,6 +25,10 @@ const PAGES = [
   '/en/year/2026/',
   '/en/uses/',
   '/en/now/',
+  '/es/',
+  '/es/temas/',
+  '/es/temas/musica/',
+  '/es/archivo/',
 ]
 
 for (const path of PAGES) {

@@ -31,9 +31,7 @@ export const metadata: Metadata = {
   // metadata). Low stakes here since the splash is noindex, but consistent.
   alternates: {
     canonical: `${siteConfig.url}/${routing.defaultLocale}`,
-    languages: Object.fromEntries(
-      routing.locales.map((l) => [l, `${siteConfig.url}/${l}`]),
-    ),
+    languages: Object.fromEntries(routing.locales.map((l) => [l, `${siteConfig.url}/${l}`])),
   },
 }
 
@@ -46,21 +44,21 @@ const inlineRedirectScript = `
   var bp = ${JSON.stringify(siteConfig.basePath)};
   try {
     var saved = localStorage.getItem(${JSON.stringify(STORAGE_KEY)});
-    if (saved === 'en' || saved === 'it') {
+    if (saved === 'en' || saved === 'it' || saved === 'es') {
       window.location.replace(bp + '/' + saved + '/');
       return;
     }
   } catch (e) { /* localStorage may throw - fall through */ }
   var lang = (navigator.language || 'en').toLowerCase();
-  var target = lang.indexOf('it') === 0 ? bp + '/it/' : bp + '/en/';
+  var target = lang.indexOf('it') === 0 ? bp + '/it/' : lang.indexOf('es') === 0 ? bp + '/es/' : bp + '/en/';
   window.location.replace(target);
 })();
 `.trim()
 
 const inlineStyle = `
-  body{font-family:system-ui,sans-serif;margin:0;padding:20vh 1.5rem;text-align:center;color:#1d1c1a;background:#fbf9f5}
+  body{font-family:Lato,"Segoe UI",system-ui,sans-serif;margin:0;padding:20vh 1.5rem;text-align:center;color:#172b45;background:#ffffff}
   h1{font-size:1.25rem;font-weight:500;margin:0 0 1rem}
-  a{color:#c8772f;text-decoration:underline;text-underline-offset:3px;margin:0 .5rem}
+  a{color:#2e4a7d;text-decoration:underline;text-underline-offset:3px;margin:0 .5rem}
 `.trim()
 
 export default function RootSplash() {
@@ -72,10 +70,11 @@ export default function RootSplash() {
       <script dangerouslySetInnerHTML={{ __html: inlineRedirectScript }} />
       <noscript>
         <h1>Alessio Sopranzi</h1>
-        <p>Please choose a language - Scegli una lingua:</p>
+        <p>Please choose a language - Scegli una lingua - Elige un idioma:</p>
         <p>
           <a href={`${siteConfig.basePath}/en/`}>English</a>
           <a href={`${siteConfig.basePath}/it/`}>Italiano</a>
+          <a href={`${siteConfig.basePath}/es/`}>Español</a>
         </p>
       </noscript>
     </>
