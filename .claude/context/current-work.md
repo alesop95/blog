@@ -6,6 +6,12 @@ Riscontro storico: **2026-07-13** · Session #10 continued again - **Now page + 
 
 Per il piano corrente usare `.claude/roadmap.md`, per i vincoli `.claude/CLAUDE.md`, per il dettaglio tecnico `.claude/architecture.md` e per le decisioni `.claude/decisions/`. Le date e gli esiti storici non sono prove nuove.
 
+## Session #13 - 2026-12-29
+
+Chiusi tre difetti annotati il 20 novembre. La lingua del documento segue quella della pagina: i layout radice sono due, `src/app/(splash)/layout.tsx` per la sola pagina di scelta e `src/app/[locale]/layout.tsx` per tutto il resto, e Pagefind riconosce ora due lingue invece di una. Senza un layout comune la pagina 404 esportata perdeva la lingua, quindi c'è `src/app/global-not-found.tsx`, abilitata in `next.config.mjs`, con i rimandi alle tre pagine iniziali. L'indirizzo di posta segnaposto è uscito dai feed: il formato non lo richiede, e l'indirizzo reale non si pubblica senza una decisione del proprietario.
+
+Prove su una copia dell'albero, sul disco interno: `pnpm typecheck` pulito, `pnpm lint` 32 avvisi come prima, `pnpm test` 15 su 15, `pnpm build` completa, prove Playwright di navigazione e accessibilità tutte verdi, comprese tre nuove sulla lingua. I contrasti rossi del 9 dicembre non si ripresentano. Sul disco esterno, che non regge i collegamenti di pnpm, le dipendenze si installano con `pnpm install --frozen-lockfile --config.node-linker=hoisted`.
+
 ## Session #12 - 2026-12-09
 
 Spagnolo aggiunto come lingua dell'interfaccia (ADR-022). Riscontro sul codice di questa sessione: `pnpm typecheck` pulito, `pnpm lint` 32 avvisi come prima, `pnpm test` 15/15, `pnpm build` completa con 17 cartelle in `out/es/temas` (indice più sedici temi) e `out/es/archivo`; sitemap con 16 pagine `/es/temas/` e i loro alternati, nessuna pagina spagnola di recensioni, serie o feed. Prova di accessibilità (`tests/e2e/a11y.spec.ts`, con quattro pagine spagnole aggiunte): 10 verdi e 9 rosse per contrasto di testi grigi preesistenti (titoli di sezione e contatori), non introdotti qui; il selettore nuovo, rosso alla prima corsa per contrasto, è stato portato a `text-ink/70`. Le istantanee visive di `visual.spec.ts` cambieranno con il selettore e col design.
@@ -18,14 +24,11 @@ Store di pnpm: `.npmrc` con `store-dir=.pnpm-store`, verificato con `pnpm store 
 
 ### Pendenze aperte
 
-- Reinstallare le dipendenze dal nuovo store: `node_modules` va ricreato, perché pnpm rifiuta un `node_modules` legato a uno store diverso da quello configurato. Finché non si fa, un `pnpm install` fallisce con `ERR_PNPM_UNEXPECTED_STORE`.
-- Difetto di lingua del documento: `src/app/layout.tsx` emette `<html lang="en">` fisso, e il layout `[locale]` mette `lang={locale}` solo su un `<div>` interno. Misura sull'export del 2026-11-20: `out/it/index.html` e le pagine `out/it/articoli/*/index.html` controllate portano `lang="en"`, e Pagefind dichiara «Discovered 1 language: en» con 12 pagine indicizzate. Effetti: ricerca italiana indicizzata come inglese, sillabazione e segnale di lingua errati. Correzione prevista: due layout radice tramite gruppi di route, uno per lo splash e uno per `[locale]` che renda `<html lang={locale}>`. Da fare nella revisione senior.
 - Pagefind indicizza solo 12 pagine su 78 HTML, perché indicizza solo le pagine con `data-pagefind-body` (i post): comportamento voluto da ADR-007, da riverificare dopo la correzione della lingua.
 - Allineamento al template: il progetto è a `3755559` (2026-11-17), il template è 5 commit avanti con modifiche ai soli strumenti di macchina, nessuna applicativa. Si lancia dal template con `allinea-tutti.ps1`.
 - Lo schema di `biome.json` punta alla 2.2.0 mentre Biome installato è 2.4.16: da riallineare nella revisione senior.
 - `chiudi` era rosso già su `HEAD` per i tre controlli tipografici. Corretti nei documenti tracciati 17 accenti scritti con l'apostrofo (`fix-accents.py`), 4 accenti mancanti più 2 forme ambigue lette a mano (`fix-missing-accents.py`), e sostituiti con il codice Unicode i trattini lunghi citati come esempio in ADR-012 e in `TEST-CHECKLIST.md`. Resta rosso solo per `out/`, l'export di build ignorato da git che gli strumenti percorrono comunque (6 file per `fix-dashes.py`, 48 per `fix-missing-accents.py`, tutti generati): si toglie `out/` prima di `chiudi`. **Template:** L-001, registrata in `.claude/memory/lezioni-template.md`.
 - Difetto del template da correggere a monte, non qui: `.claude/norme/git-commands-format.md` riga 84 scrive «si da' per inerzia», che è un indicativo e va scritto «si dà». La copia nel progetto non si corregge, perché la passata di allineamento del 2026-11-17 la tiene in attesa di `chiudi-allineamento` e `chiudi` ferma un commit che la tocca (osservato il 2026-11-20).
-- `siteConfig.authorEmail` vale ancora `hello@example.com` (`src/config/site.ts`, con un TODO), e `src/lib/feed.ts` righe 53 e 71 lo pubblica come email dell'autore nei feed RSS, Atom e JSON. Serve l'indirizzo reale da Alessio, oppure si toglie l'email dai feed. Da decidere nella revisione senior.
 
 ### Rimozione dello slop (2026-11-20)
 

@@ -36,7 +36,6 @@ export const siteConfig = {
   // Identity (language-neutral)
   name: 'Alessio Sopranzi',
   authorName: 'Alessio Sopranzi',
-  authorEmail: 'hello@example.com', // TODO: replace with real email
   githubUsername,
 
   // URLs

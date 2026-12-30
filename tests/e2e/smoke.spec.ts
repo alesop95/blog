@@ -53,3 +53,10 @@ test('skip-to-content link targets the main landmark', async ({ page }) => {
   await expect(skip).toBeVisible() // becomes visible on focus
   await expect(page.locator('#main-content')).toHaveCount(1)
 })
+
+for (const locale of ['en', 'it', 'es']) {
+  test(`the document language follows the locale: ${locale}`, async ({ page }) => {
+    await page.goto(`/${locale}/`)
+    await expect(page.locator('html')).toHaveAttribute('lang', locale)
+  })
+}

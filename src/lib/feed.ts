@@ -50,7 +50,6 @@ export async function buildFeed(locale: Locale): Promise<Feed> {
     },
     author: {
       name: siteConfig.authorName,
-      email: siteConfig.authorEmail,
       link: siteConfig.url,
     },
   })
@@ -68,7 +67,6 @@ export async function buildFeed(locale: Locale): Promise<Feed> {
       author: [
         {
           name: siteConfig.authorName,
-          email: siteConfig.authorEmail,
           link: siteConfig.url,
         },
       ],

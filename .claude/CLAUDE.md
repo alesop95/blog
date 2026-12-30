@@ -51,7 +51,7 @@ Bilingual from day one (EN + IT) because Alessio writes natively in both. Defaul
 **Hosting trade-offs accepted** (see ADR-002):
 
 - No Edge runtime → no dynamic OG, no server-side language detection, no API routes.
-- Root locale redirect via JavaScript splash in `src/app/page.tsx`.
+- Root locale redirect via JavaScript splash in `src/app/(splash)/page.tsx`.
 - OG images pre-rendered at build (`scripts/build-og.ts`).
 - No branch previews (mitigated by `pnpm dev` showing drafts).
 - `next/image` runs unoptimised (resize source images before commit).
@@ -78,7 +78,7 @@ Bilingual from day one (EN + IT) because Alessio writes natively in both. Defaul
 ┌─────────────────────────────┐  ┌──────────────────────────────────────┐
 │ app/[locale]/page.tsx       │  │ app/[locale]/feed.xml/route.ts       │
 │ app/[locale]/[section]/[slug]│ │ app/sitemap.ts (bilingual + hreflang)│
-│ app/page.tsx (splash redir) │  │ scripts/build-og.ts → public/og/...  │
+│ app/(splash)/page.tsx       │  │ scripts/build-og.ts → public/og/...  │
 └─────────────────────────────┘  └──────────────────────────────────────┘
                                           │
                                           ▼

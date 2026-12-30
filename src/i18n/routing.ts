@@ -5,7 +5,7 @@ import { defineRouting } from 'next-intl/routing'
  *
  * `localePrefix: 'always'` means every real route has `/en/...`, `/it/...`
  * or `/es/...` - never a bare URL. The bare root `/` is handled by a separate
- * splash page (`src/app/page.tsx`) that redirects browser-side.
+ * splash page (`src/app/(splash)/page.tsx`) that redirects browser-side.
  *
  * NOTE on localized post paths: the post collection uses a *localized URL
  * segment* (`/en/posts/...` ↔ `/it/articoli/...`). We do NOT express that via

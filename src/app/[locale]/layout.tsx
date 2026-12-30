@@ -6,6 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { type ReactNode, ViewTransition } from 'react'
 import { SkipLink } from '@/components/SkipLink'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import { iconMetadata } from '@/config/icons'
 import { siteConfig } from '@/config/site'
 import { contentLocale, isLocale, routing } from '@/i18n/routing'
 import './globals.css'
@@ -57,6 +58,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const localTitle = `${siteConfig.name} - ${t('titleSuffix')}`
 
   return {
+    ...iconMetadata,
     metadataBase: new URL(siteConfig.url),
     title: {
       default: localTitle,
@@ -104,7 +106,7 @@ export const viewport: Viewport = {
 
 /* -------------------------------------------------------------------------- */
 /*  Locale layout - wraps in fonts + theme + i18n providers.                  */
-/*  Does NOT render <html>/<body> - that lives in the root layout.            */
+/*  Root layout of the localized pages: `<html lang>` follows the locale.     */
 /* -------------------------------------------------------------------------- */
 
 export default async function LocaleLayout({
@@ -124,18 +126,22 @@ export default async function LocaleLayout({
   const messages = await getMessages()
 
   return (
-    <div
-      lang={locale}
-      className={`${robotoSlab.variable} ${lato.variable} ${jetbrains.variable} min-h-dvh antialiased`}
-    >
-      <NextIntlClientProvider messages={messages}>
-        <ThemeProvider>
-          <SkipLink />
-          {/* Gentle crossfade on route change (ADR-008). Route navigations are
-              React Transitions, so this activates automatically. */}
-          <ViewTransition>{children}</ViewTransition>
-        </ThemeProvider>
-      </NextIntlClientProvider>
-    </div>
+    // suppressHydrationWarning: next-themes sets the theme class before hydration.
+    <html lang={locale} suppressHydrationWarning>
+      <body>
+        <div
+          className={`${robotoSlab.variable} ${lato.variable} ${jetbrains.variable} min-h-dvh antialiased`}
+        >
+          <NextIntlClientProvider messages={messages}>
+            <ThemeProvider>
+              <SkipLink />
+              {/* Gentle crossfade on route change (ADR-008). Route navigations are
+                  React Transitions, so this activates automatically. */}
+              <ViewTransition>{children}</ViewTransition>
+            </ThemeProvider>
+          </NextIntlClientProvider>
+        </div>
+      </body>
+    </html>
   )
 }

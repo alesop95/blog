@@ -45,6 +45,8 @@ const nextConfig = {
     // navigations are React Transitions, so the layout wrapper crossfades on
     // navigation. Degrades to an instant swap where unsupported / reduced-motion.
     viewTransition: true,
+    // The localized pages own their root layout, so 404.html is a full document.
+    globalNotFound: true,
   },
 
   // Make basePath available to client code that needs it.

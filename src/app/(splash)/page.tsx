@@ -19,7 +19,7 @@ import { routing } from '@/i18n/routing'
  * The page opts out of indexing so crawlers see /en/ and /it/ as the
  * canonical URLs (and the splash itself is invisible to search).
  *
- * Intentionally inherits ONLY the bare root layout - no fonts, no Tailwind,
+ * Intentionally inherits ONLY the bare splash layout - no fonts, no Tailwind,
  * no providers. The user is here for <200 ms before the redirect fires.
  */
 

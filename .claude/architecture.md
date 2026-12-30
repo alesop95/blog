@@ -9,7 +9,7 @@ The site is a GitHub Pages **project site** served at `https://alesop95.github.i
 - `next.config.mjs` reads `BASE_PATH` (`/blog` in `deploy.yml`) → `basePath`, and re-exposes it as `NEXT_PUBLIC_BASE_PATH` → `siteConfig.basePath`.
 - `NEXT_PUBLIC_SITE_URL` is the **full origin including the base path** (`https://alesop95.github.io/blog`), so `siteConfig.url` already carries `/blog`. Every absolute URL (canonical, OG, sitemap, robots, feed, JSON-LD, `openGraph.url`) is built from it via string concatenation - correct by default.
 - **Metadata rule**: Next.js does NOT apply `basePath` to App Router metadata, and `new URL('/en', '.../blog')` drops `/blog`. So root-relative metadata (`alternates.canonical`/`languages`/`types`, OG/twitter `images`) is made **absolute** with `siteConfig.url`. Do not also re-prefix values that already use `${siteConfig.url}/...` (would double `/blog`).
-- **basePath-unaware links** prefix `siteConfig.basePath` manually: the splash inline redirect script + `<noscript>` links (`src/app/page.tsx`) and the plain `<a>` RSS link (`Footer.tsx`). next-intl typed `Link`, `next/font`, and `_next/static` are basePath-aware automatically.
+- **basePath-unaware links** prefix `siteConfig.basePath` manually: the splash inline redirect script + `<noscript>` links (`src/app/(splash)/page.tsx`) and the plain `<a>` RSS link (`Footer.tsx`). next-intl typed `Link`, `next/font`, and `_next/static` are basePath-aware automatically.
 - The whole `out/` tree is served under `/blog/`, so `out/sitemap.xml`, `out/robots.txt`, `out/{en,it}/feed.xml`, and `out/og/...` are reachable at `…/blog/…` and match their self-references.
 
 ## Rendering model
@@ -41,7 +41,7 @@ src/app/
     └── feed.xml/route.ts      ← /en/feed.xml, /it/feed.xml
 ```
 
-**One `<html>/<body>` in the tree, in `src/app/layout.tsx`** - Next.js requires this. The locale layout wraps children in a `<div lang={locale}>` instead.
+**Two root layouts, one `<html>/<body>` each**: `src/app/(splash)/layout.tsx` for `/` only and `src/app/[locale]/layout.tsx` for everything else, so `<html lang>` follows the locale. With no shared root layout, `404.html` comes from `src/app/global-not-found.tsx` (`experimental.globalNotFound`).
 
 ## Data flow
 
@@ -111,7 +111,7 @@ Slugs are explicitly distinct per locale. SEO-pure.
 
 ## Root locale redirect
 
-`src/app/page.tsx` returns minimal markup:
+`src/app/(splash)/page.tsx` returns minimal markup:
 
 1. Inline `<script>` runs immediately on page load.
 2. Reads `localStorage['preferred-locale']`; if set ('en' or 'it'), redirects.
